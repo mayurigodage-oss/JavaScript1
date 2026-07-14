@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Logo</title>
+
+<style>
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#e5e5e5;
+}
+
+.instagram{
+    width:300px;
+    height:300px;
+    border-radius:70px;
+    background:linear-gradient(
+        45deg,
+        #feda75,
+        #fa7e1e,
+        #d62976,
+        #962fbf,
+        #4f5bd5
+    );
+    position:relative;
+}
+
+.instagram::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:190px;
+    height:190px;
+    border:15px solid white;
+    border-radius:50px;
+}
+
+.instagram::after{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:80px;
+    height:80px;
+    border:15px solid white;
+    border-radius:50%;
+}
+
+.dot{
+    position:absolute;
+    width:24px;
+    height:24px;
+    background:white;
+    border-radius:50%;
+    top:65px;
+    right:65px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="instagram">
+    <div class="dot"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body
+        {
+            text-align: center;
+            padding-top:100px;
+            background-color:pink;
+            color:white;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" name="" id="user" placeholder="enter username">
+    <br>
+    <br>
+    <input type="password"  name=""id="pass" placeholder="enter password">
+    <br>
+    <br>
+    <button onclick="getclick()">LOGIN</button>
+    <br>
+    <br>
+    <!-- <h1 id="msg"></h1> -->
+    <div id="otp">
+        <input type="text" id="email" placeholder="enter your email" onkeyup="checkEmail()">
+        <br>
+        <br>
+        <button id="otpbtn" onclick="otpverification()" disabled>OTP</button>
+        <br>
+        <br>
+       <p id="timer"></p>
+    </div>
+    <div id="otp1">
+         <input type="number" id="otpinput" placeholder="enter OTP">
+    </div>
+    <br>
+    <br>
+     <button onclick="otpverify()">OTPVERIFY</button>
+        
+    <script>
+        
+        let username="admin";
+        let password="admin@123";
+        //let otp = Math.floor(1000 + Math.random() * 9000);
+        let user=document.getElementById("user");
+        let pass=document.getElementById("pass");
+        //let msg=document.getElementById("msg")
+        
+        let timeLeft = 30;
+        let timerId;
+
+        function getclick()
+        {
+       
+            if(username==user.value&&password==pass.value)
+            {
+            alert("login successfully");
+            document.getElementById("otp").style.display = "none";
+
+             }
+             else
+             {
+                alert("incorrect password");
+                  document.getElementById("otp").style.display = "block";
+
+                // let otp=document.getElementById("otp")
+                
+             }
+        }
+        
+
+        function otpverification()
+{
+    let email = document.getElementById("email").value;
+    let email1 = "mayurigodage@gmail.com";
+
+    if(email == email1)
+    {
+        otp = Math.floor(1000 + Math.random() * 9000);
+
+       alert("Email Valid");
+
+           setTimeout(function()
+        {
+            alert("Your OTP is : " + otp);
+            startTimer();
+        }, 2000);
+    
+
+        alert("Your OTP is : " + otp);
+
+        startTimer();
+    }
+    else
+    {
+        alert("Email is not valid");
+
+        document.getElementById("timer").innerHTML = "";
+
+        clearInterval(timerId);
+
+        otp = null;
+    }
+}
+        
+        function otpverify()
+{
+    let enteredOtp = document.getElementById("otpinput").value;
+
+     if(otp == null)
+    {
+        alert("OTP Expired. Please generate a new OTP.");
+        return;
+    }
+    if(enteredOtp == otp)
+    {
+        alert("OTP Verified Successfully");
+        window.location.href = "https://www.amazon.com";
+    }
+    else
+    {
+    alert("Invalid OTP");
+    }
+}
+        function checkEmail()
+        {
+        let email = document.getElementById("email").value;
+        document.getElementById("otpbtn").disabled = (email.trim() === "");
+        }
+
+function startTimer()
+{
+    timeLeft = 30;
+
+    clearInterval(timerId);
+
+    timerId = setInterval(function()
+    {
+        document.getElementById("timer").innerHTML =
+        "OTP expires in: " + timeLeft + " seconds";
+
+        timeLeft--;
+
+        if(timeLeft < 0)
+        {
+            clearInterval(timerId);
+
+            document.getElementById("timer").alert(
+            "OTP Expired");
+
+            otp = null;
+        }
+
+    }, 1000);
+}
+        </script>    
+</body>
+</html>

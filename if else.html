@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var bill=Number(prompt("enter bill"));
+        var dis;
+
+        if(bill>5000)
+    {
+        dis=bill*0.20;
+
+    }
+    else if(bill>3000)
+    {
+        dis=bill*0.10;
+    }
+    else if(bill>1000)
+    {
+        dis=bill*0.5;
+    }
+    else
+    {
+        document.write("no discount")
+    }
+    //final=bill-dis;
+    document.write("total bill=",dis);
+    //document.write("final bill=",final);
+
+    </script>
+</body>
+</html>

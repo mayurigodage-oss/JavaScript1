@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box
+    
+        {
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+            border:1px solid;
+            margin-left: 400px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="box" id="box1" onmouseover="getMouseOver()" onmouseout="getMouseOut()" 0 ></div>
+    <div class="box" id="box2"></div>
+    <div class="box" id="box3"></div>
+     <script>
+        
+        let box1=document.getElementById("box1")
+        let box2=document.getElementById("box2")
+        let box3=document.getElementById("box3")
+
+        function getMouseOver()
+        {
+            box1.style.backgroundColor="red";
+        }
+        function getMouseOut()
+        {
+            box2.style.backgroundColor="green";
+        }
+        function getMouseOver()
+        {
+            box3.style.backgroundColor="orange";
+        }
+     </script>
+</body>
+</html>

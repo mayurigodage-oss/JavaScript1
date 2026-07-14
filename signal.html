@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Traffic Signal</title>
+    <style>
+        .signal
+         {
+            width: 120px;
+            background: black;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 50px auto;
+        }
+
+        .light 
+        {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: gray;
+            margin: 10px auto;
+        }
+    </style>
+    </head>
+    <body>
+
+    <div class="signal">
+        <div class="light" id="red"></div>
+        <div class="light" id="yellow"></div>
+        <div class="light" id="green"></div>
+    </div>
+
+    <script>
+        let red = document.getElementById("red");
+        let yellow = document.getElementById("yellow");
+        let green = document.getElementById("green");
+
+        function resetLights() 
+        {
+            red.style.backgroundColor = "gray";
+            yellow.style.backgroundColor = "gray";
+            green.style.backgroundColor = "gray";
+        }
+
+        function trafficSignal() 
+        {
+            
+            resetLights();
+            red.style.backgroundColor = "red";
+
+            setTimeout(() => {
+             
+                resetLights();
+                yellow.style.backgroundColor = "yellow";
+
+                setTimeout(() => {
+                
+                    resetLights();
+                    green.style.backgroundColor = "green";
+                }, 2000);
+
+            }, 3000);
+        }
+
+        trafficSignal();
+
+       
+        setInterval(trafficSignal, 7000);
+    </script>
+
+</body>
+</html>

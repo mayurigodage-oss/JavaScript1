@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login with OTP</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input{
+            padding: 8px;
+            margin: 5px;
+            width: 250px;
+        }
+        button{
+            padding: 8px 15px;
+            margin: 5px;
+        }
+        #otpSection{
+            display: none;
+        }
+        #timer{
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Login Form</h2>
+
+    <input type="text" id="user" placeholder="Enter Username">
+    <br>
+
+    <input type="password" id="pass" placeholder="Enter Password">
+    <br>
+
+    <button onclick="login()">Login</button>
+
+    <div id="otpSection">
+        <h3>Enter OTP</h3>
+
+        <input type="text" id="otpInput" placeholder="Enter OTP">
+        <br>
+
+        <button onclick="verifyOTP()">Verify OTP</button>
+
+        <p>Time Left: <span id="timer">01:00</span></p>
+    </div>
+
+    <script>
+        let username = "sakshi";
+        let password = "Sakshi@123";
+
+        let generatedOTP;
+        let timeLeft = 60;
+        let timer;
+
+        function login() {
+
+            let user = document.getElementById("user").value;
+            let pass = document.getElementById("pass").value;
+
+            if(user === username && pass === password){
+
+                alert("Login Successful");
+
+                generatedOTP = Math.floor(1000 + Math.random() * 9000);
+
+                alert("Your OTP is: " + generatedOTP);
+
+                document.getElementById("otpSection").style.display = "block";
+
+                startTimer();
+
+            } else {
+                alert("Incorrect Username or Password");
+            }
+        }
+
+        function startTimer(){
+
+            timeLeft = 10;
+
+            clearInterval(timer);
+
+            timer = setInterval(function(){
+
+                let minutes = Math.floor(timeLeft / 60);
+                let seconds = timeLeft % 60;
+
+                document.getElementById("timer").innerHTML =
+                    String(minutes).padStart(2,'0') + ":" +
+                    String(seconds).padStart(2,'0');
+
+                if(timeLeft <= 0){
+                    clearInterval(timer);
+                    alert("OTP Expired!");
+                    generatedOTP = null;
+                }
+
+                timeLeft--;
+
+            },1000);
+        }
+
+        function verifyOTP(){
+
+            let enteredOTP = document.getElementById("otpInput").value;
+
+            if(generatedOTP == null){
+                alert("OTP Expired. Please Login Again.");
+            }
+            else if(enteredOTP == generatedOTP){
+                clearInterval(timer);
+                alert("OTP Verified Successfully");
+            }
+            else{
+                alert("Invalid OTP");
+            }
+        }
+    </script>
+
+</body>
+</html>

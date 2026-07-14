@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body
+        {
+            background-color:black;
+            text-align: center;
+            padding: 20px;
+        }
+    div
+    {
+        text-align:center;
+        background-color:white;
+        height: 400px;
+        width:300px;
+        margin:auto;
+        padding:40px;
+    }
+   button
+   {
+    height:30px;
+    width:250px;
+    background-color: rgb(235, 41, 41);
+   }
+   h1{
+    color:red;
+   }
+
+    </style>
+</head>
+<body>
+   
+    <div>
+         <h1>Login Form</h1>
+    <input type="text" id="name" placeholder="enetr user name">
+    <br>
+    <br>
+    <input type="password" id="pass" placeholder="enter your password">
+    <br>
+    <br>
+    <button onclick="getlogin()"> Login</button>
+     <script>
+        function getlogin()
+        {
+            let username=document.getElementById("name").value;
+            let password=document.getElementById("pass").value;
+       if(username=="mayuri"&&password=="12345")
+       {
+       window.location.href = "https://www.amazon.com";
+       }
+      else
+        {
+      alert("login not succesfully");  
+       }
+     }
+    </script>
+    </div>
+</body>
+</html>
+

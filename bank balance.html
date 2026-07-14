@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var balance=10000;
+        var ch=Number(prompt("\n1.chech balance \n2.withdraw \n3.deposit \n5.exit"));
+        switch(ch)
+        {
+            case 1:document.write("your bank balance is:",balance);
+            break;
+            
+            case 2:document.write("");
+            var a=Number(prompt("enter the wintdrqaw amount"));
+            document.write("aftwer withdrawing:",balance-a);
+            break;
+            case 3:
+             var b=Number(prompt("enter the deposit amount"));
+            document.write("aftwer deposit:",balance+=b);
+            break;
+            case 4:document.write("thank you");
+            break;
+            default:document.write("please enter valid choice");
+        }
+    </script>
+</body>
+</html>

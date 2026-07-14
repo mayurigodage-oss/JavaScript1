@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>To Do List</h1>
+    <input type="text" name="" id="todo" placeholder="enetr your task">
+    <button onclick="addToDo()">add todo</button>
+  
+    <ul id="todolist"></ul>
+    <script>
+        let arr=[];
+        let task=document.getElementById("todo")
+        let list=document.getElementById("todolist")
+        function addToDo()
+        {
+        if (task.value.trim() === "") 
+        {
+        alert("enter your task");
+        return;
+         }
+            arr.push(task.value)
+            arr.forEach((val)=>{
+            list.innerHTML+="<li>"+val+"</li><button>Delete</button><br><button>Update</button>"
+            })
+            displayTodos()
+        }
+
+            function displayTodos() 
+        {
+
+            list.innerHTML = "";
+
+            arr.forEach((val, index) => {
+                list.innerHTML += `
+                    <li>
+                        ${val}
+                        <button onclick="deleteToDo(${index})">Delete</button>
+                        <button onclick="updateToDo(${index})">Update</button>
+                    </li>
+                `;
+            });
+        }
+
+              function deleteToDo(index)
+            {
+            arr.splice(index,1)
+              displayTodos()
+        }
+
+          function updateToDo(index)
+           {
+            task = prompt("Update your task:", arr[index]);
+
+            if (task !== null && task.trim() !== "") {
+                arr[index] = task;
+                displayTodos();
+            }
+        }
+      
+    </script>
+</body>
+</html>

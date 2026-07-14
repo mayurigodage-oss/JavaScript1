@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Lite</title>
+
+    <style>
+        #productContainer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        body {
+            background-color: rgb(207, 166, 235);
+        }
+
+        .card {
+            background-color: rgb(132, 188, 233);
+            border: 1px solid black;
+            padding: 15px;
+            width: 220px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .card img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        button {
+            padding: 8px 12px;
+            background-color: rgb(235, 66, 193);
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: rgb(227, 241, 114);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>....Amazon Lite.....</h1>
+
+    <input type="text" id="searchBar" placeholder="Search Products...">
+
+    <button id="lowToHigh">Price:Low → High</button>
+    <button id="highToLow">Price:High → Low</button>
+
+    <br><br>
+
+    <div id="productContainer"></div>
+
+    <script>
+
+        let container = document.getElementById("productContainer");
+        let search = document.getElementById("searchBar");
+
+        let lowBtn = document.getElementById("lowToHigh");
+        let highBtn = document.getElementById("highToLow");
+
+        let products = [
+            {
+                pname: "Watch",
+                cname: "titan",
+                price: 4000,
+                img: "wa.webp"
+            },
+            {
+                pname: "Mobile",
+                cname: "samsung",
+                price: 50000,
+                img: "Mobile.png"
+            },
+            {
+                pname: "Laptop",
+                cname: "dell",
+                price: 70000,
+                img: "lap.png"
+            },
+            {
+                pname: "HeadPhone",
+                cname: "noise",
+                price: 41000,
+                img: "headphone.webp"
+            }
+        ];
+
+        function display(list) {
+
+            container.innerHTML = "";
+
+            list.forEach(product => {
+
+                let div = document.createElement("div");
+                div.className = "card";
+
+                div.innerHTML = `
+                    <img src="${product.img}" alt="${product.pname}">
+                    <h2>${product.pname}</h2>
+                    <h3>${product.cname}</h3>
+                    <h4>Price: ₹${product.price}</h4>
+                    <button onclick="buyCard('${product.pname}')">
+                        Buy Now
+                    </button>
+                `;
+
+                container.appendChild(div);
+            });
+        }
+
+        function buyCard(productName) {
+            alert(productName + " Added to Cart...");
+        }
+
+
+
+        search.addEventListener("input", function () {
+
+            let value = search.value.toLowerCase();
+
+            let filteredProduct = products.filter(product =>
+                product.pname.toLowerCase().includes(value) ||
+                product.cname.toLowerCase().includes(value)
+            );
+
+            display(filteredProduct);
+        });
+
+
+
+        lowBtn.addEventListener("click", function () {
+
+            let sortedProducts = [...products].sort(
+                (a, b) => a.price - b.price
+            );
+
+            display(sortedProducts);
+        });
+
+
+
+        highBtn.addEventListener("click", function () {
+
+            let sortedProducts = [...products].sort(
+                (a, b) => b.price - a.price
+            );
+
+            display(sortedProducts);
+        });
+
+        // Initial Display
+        display(products);
+
+    </script>
+
+</body>
+</html>
