@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html{
+    scroll-behavior: smooth;
+}
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+nav{
+    background-color: black;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.logo{
+    color: white;
+}
+ul{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+} 
+
+ul li a{
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+}
+
+ul li a:hover{
+    color: orange;
+   
+}
+
+.hero
+{
+   
+  
+   display: flex;
+   justify-content: space-around;
+   background-color: white;
+   height: 550px;
+   color:white;
+  
+   background:linear-gradient(135deg,#6a11cb,#10a585);
+   
+}
+.hero h1{
+    font-size: 40px;
+}
+.hero h2{
+    font-size: 30px;
+}
+.hero h4{
+    font-size: 20px;
+}
+.home
+{
+    margin-top: 100px;
+    position: relative;
+    align-items: center;
+    padding: 80px 80px;
+    line-height: 50px;
+    font-size: 20px;
+   
+}
+  
+
+.image img
+{
+    margin-right: 50px;
+    margin-top: 100px;
+    border-radius: 50%;
+    height: 400px;
+    border: 10px solid black;
+    object-fit:cover;
+    border:8px solid white;
+    animation:float 3s ease-in-out infinite;
+}
+.about
+{
+     margin-top: 150px;
+    text-align: center;
+    line-height: 40px;
+    font-size: 20px;
+    height: 200px;
+   background:white;
+   
+}
+.Skill
+{
+
+    text-align: center;
+    line-height: 80px;
+    background:#eef4ff;
+}
+.btn
+{
+    height: 70px;
+    width: 250px;
+    margin-left: 30px;
+    border-radius: 10px;
+    font-size: 20px;
+}
+.btn:hover
+{
+   background-color:orange;
+}
+#Project
+{
+    margin-top: 100px;
+    text-align: center;
+   background:white;
+   
+    
+}
+#Project h2
+{
+    font-size: 30px;
+}
+.project-container
+{
+  display: flex;
+ 
+}
+.card
+{
+    height: 150px;
+    width: 350px;
+    background-color: rgb(161, 219, 248);
+    border-radius: 10px;
+    margin: 50px;
+    text-align: center;
+  
+}
+.card h3
+{
+    font-size: 25px;
+    line-height: 50px;
+}
+.card p
+{
+    font-size: 20px;
+    line-height: 30px;
+}
+.contact
+{
+    text-align: center;
+    background-color: rgb(240, 236, 236);
+    background:#eef4ff;
+   
+}
+.contact h1{
+    /* margin-top: 50px; */
+    margin-bottom: 50px;
+}
+.contact input
+{
+    height: 30px;
+    width: 300px;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: 'Times New Roman', Times, serif;
+    padding-left: 10px;
+  
+}
+.contact textarea
+{
+    height: 100px;
+    width: 300px;
+    border-radius: 5px;
+     font-size: 15px;
+      font-family: 'Times New Roman', Times, serif;
+      padding-left: 10px;
+}
+.btn1
+
+{
+    height: 50px;
+    width: 300px;
+    border-radius: 10px;
+    background-color: orange;
+    margin-bottom: 50px; font-family: 'Times New Roman', Times, serif;
+    font-size: 19px;
+}
+footer{
+    background-color: black;
+    text-align: center;
+    color: white;
+    height: 80px;
+    margin-top: 100px;
+    align-items: center;
+    display: flex;
+    justify-content: space-around;
+}
+span{
+    color:orange
+}
+
+
+@keyframes float
+{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+
+ul li a{
+    position:relative;
+    transition:.4s;
+}
+
+ul li a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-5px;
+    width:0;
+    height:2px;
+    background:orange;
+    transition:.4s;
+}
+
+ul li a:hover::after{
+    width:100%;
+}
+
+.btn{
+    transition:.4s;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:orange;
+    color:white;
+    transform:translateY(-8px);
+}
+
+
+.card{
+    transition:.4s;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+
+.btn1{
+    transition:.4s;
+    cursor:pointer;
+}
+
+.btn1:hover{
+    background:#ff6200;
+    transform:scale(1.05);
+}
+
+
+
+</style>
+</head>
+<body>
+    <nav>
+        <h2 class="logo">Portfolio</h2>
+       
+        <ul>
+            <li><a href="#Home">Home</a></li>
+            <li><a href="#About">About</a></li>
+            <li><a href="#Skill">Skill</a></li>
+            <li><a href="#Project">Project</a></li>
+            <li><a href="#Contact">Contact</a></li>
+        </ul>
+        </nav>
+        <section id="Home" class="hero">
+        <div class="home">
+        <h1>Hello, I'm <span>Mayuri</span></h1>
+        <h2> Frontend Developer</h2>
+        <h4>I love creating beautiful and responsive websites using HTML, CSS, 
+            JavaScript and React.</h4>
+        
+        </div>
+
+        <div class="image">
+            <img src="Screenshot (20).png">
+        </div>
+        </section>
+
+        <section id="About" class="about">
+            <h2>About Me</h2>
+        <p>
+            I am a Computer Engineering student passionate about Web Development.</p>
+          <p>  I enjoy building responsive websites and learning new technologies.
+        </p>
+        </section>
+        
+
+        <section id="Skill" class="Skill">
+            <h1>SKILL</h1>
+            <button class="btn">C</button>
+            <button class="btn">C++</button>
+            <button class="btn">Java</button>
+            <button class="btn">JavaScript</button>
+            <button class="btn">Python</button>
+            <button class="btn">WebDesign</button>
+        </section>
+
+         <section id="Project">
+        <h2>Projects</h2>
+
+        <div class="project-container">
+
+            <div class="card">
+                <h3>Netflix Clone</h3>
+                <p>Responsive Netflix Landing Page using HTML & CSS.</p>
+            </div>
+
+            <div class="card">
+                <h3>ToDo App</h3>
+                <p>Task management application using JavaScript.</p>
+            </div>
+
+            <div class="card">
+                <h3>Weather App</h3>
+                <p>Weather application using API.</p>
+            </div>
+
+        </div>
+        </section>
+
+        <section id="Contact" class="contact">
+            <h1>Contact</h1>
+            <form>
+            <input type="text" placeholder="enter your name"><br><br>
+            <input type="email" placeholder="enter your email"><br><br>
+            <textarea placeholder="enter your message"></textarea><br><br><br>
+            <button class="btn1">Send</button>
+            </form>
+        </section>
+
+        <footer>
+             <p>© 2026 Mayuri | All Rights Reserved</p>
+        </footer>
+        
+</body>
+</html>

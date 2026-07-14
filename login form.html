@@ -7,21 +7,35 @@
 </head>
 <body>
     <h1>Login Form</h1>
+    <input type="text" name="" id="user" placeholder="enter username">
+    <br><br>
+    <input type="pass" name="" id="pass" placeholder="enter password">
+    <br><br>
+    <button onclick="getdata()">Login</button>
+    <h1 id="msg"></h1>
+
     <script>
-       var username=prompt("enter user name");
-       var pass=prompt("enter password");
-       if(username=="mayuri"&&pass==12345)
-       {
-        console.log("login succesfully");  
-       }
-       else if(username!=="mayuri"&&pass==12345)
-       {
-        console.log("username is incorrect");
-       }
-       else if(username=="mayuri"&&pass!==12345)
-       {
-        console.log("password is incorrect");
-       }
+        function getdata()
+        {
+            var msg=document.getElementById("msg")
+            var a=document.getElementById("user")
+            var b=document.getElementById("pass")
+           // msg.innerHTML="hello"+a.value
+        
+    
+        var user="admin"
+        var pass="admin@123"
+
+        if(a.value==user&&b.value==pass)
+        {
+            msg.innerHTML="login successfully "+a.value
+        }
+        else
+        {
+           msg.innerHTML="incorrect password and username"
+        }
+    }
     </script>
+
 </body>
 </html>

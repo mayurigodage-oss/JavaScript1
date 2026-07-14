@@ -1,0 +1,314 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f5f5;
+    color:#333;
+}
+
+/* Navbar */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    background:#111;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+}
+
+.logo{
+    color:#fff;
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:orange;
+}
+
+/* Hero */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:120px 8% 60px;
+    background:linear-gradient(135deg,#6a11cb,#2575fc);
+    color:white;
+}
+
+.content{
+    max-width:550px;
+}
+
+.content h1{
+    font-size:55px;
+}
+
+.content span{
+    color:orange;
+}
+
+.content h2{
+    margin:15px 0;
+}
+
+.content p{
+    line-height:28px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 30px;
+    background:orange;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#ff6200;
+}
+
+.image img{
+    width:320px;
+    height:320px;
+    border-radius:50%;
+    object-fit:cover;
+    border:8px solid white;
+    animation:float 3s ease-in-out infinite;
+}
+
+/* About */
+
+#about{
+    padding:100px 10%;
+    text-align:center;
+    background:white;
+}
+
+#about h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+#about p{
+    max-width:800px;
+    margin:auto;
+    line-height:30px;
+}
+
+/* Skills */
+
+#skills{
+    padding:100px 10%;
+    background:#eef4ff;
+    text-align:center;
+}
+
+#skills h1{
+    margin-bottom:40px;
+}
+
+.skill-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.skill-card{
+    background:white;
+    padding:20px 40px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.skill-card:hover{
+    background:orange;
+    color:white;
+    transform:translateY(-8px);
+}
+
+/* Projects */
+
+#projects{
+    padding:100px 10%;
+    text-align:center;
+    background:white;
+}
+
+.project-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:30px;
+    margin-top:40px;
+}
+
+.project-card{
+    width:300px;
+    background:#f8f8f8;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 12px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-10px);
+}
+
+.project-card h2{
+    color:orange;
+    margin-bottom:15px;
+}
+
+/* Contact */
+
+#contact{
+    padding:100px 10%;
+    text-align:center;
+    background:#eef4ff;
+}
+
+form{
+    max-width:500px;
+    margin:auto;
+}
+
+form input,
+form textarea{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    outline:none;
+}
+
+form textarea{
+    height:150px;
+    resize:none;
+}
+
+form button{
+    width:100%;
+    padding:15px;
+    background:orange;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+form button:hover{
+    background:#ff6200;
+}
+
+/* Footer */
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+/* Animation */
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-15px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    margin-top:15px;
+}
+
+.hero{
+    flex-direction:column-reverse;
+    text-align:center;
+}
+
+.content{
+    margin-top:40px;
+}
+
+.content h1{
+    font-size:38px;
+}
+
+.image img{
+    width:230px;
+    height:230px;
+}
+
+.project-container{
+    flex-direction:column;
+    align-items:center;
+}
+
+.skill-container{
+    flex-direction:column;
+    align-items:center;
+}
+
+}

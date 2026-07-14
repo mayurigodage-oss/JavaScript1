@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>AmozonLite</h1>
+    <input type="number" name="" id="price" placeholder="enter product price"><br><br>
+    <input type="number" name="" id="qn" placeholder="enter product quantity"><br><br>
+    <button onclick="getbill()">calculate bill</button><br><br>
+    <button onclick="getdiscount1()">10% discount</button>
+     <button onclick="getdiscount2()">20% discount</button>
+      <button onclick="getdiscount3()">30% discount</button>
+    <h2 id="result"></h2>
+    <script>
+        var price=document.getElementById("price");
+        var qn=document.getElementById("qn");
+        var result=document.getElementById("result")
+        let totalbill=0;
+        function getbill()
+        {
+            totalbill=price.value*qn.value;
+            result.innerHTML="totalbill:"+totalbill;
+        }
+        function getdiscount1()
+        {
+            
+            if(totalbill>=1000)
+        {
+           let disc=totalbill*0.10;
+            result.innerHTML="total bill:"+totalbill+
+            "<br><br> discount:"+disc+
+            "<br><br> final bill:"+(totalbill-disc)+
+            "<br><br><button>procced to pay </button>";
+        }
+        else
+        {
+            alert("add idems worth"+(1000-totalbill)+" to your cart");
+        }
+        }
+
+         function getdiscount2()
+        {
+            
+            if(totalbill>=2000)
+        {
+            let disc=totalbill*0.20;
+            result.innerHTML="total bill:"+totalbill+
+            "<br><br> discount:"+disc+
+            "<br><br> final bill:"+(totalbill-disc)+
+            "<br><br><button>procced to pay</buttton>";
+        }
+        else
+        {
+            alert("add idems worth"+(2000-totalbill)+" to your cart");
+        }
+        }
+
+         function getdiscount3()
+        {
+            
+            if(totalbill>=3000)
+        {
+            let disc=totalbill*0.30;
+            result.innerHTML="total bill:"+totalbill+
+            "<br><br> discount:"+disc+
+            "<br><br> final bill:"+(totalbill-disc)+
+            "<br><br><button>procced to pay</buttton>";
+        }
+        else
+        {
+            alert("add idems worth"+(3000-totalbill)+" to your cart");
+        }
+        }
+
+    </script>
+</body>
+</html>

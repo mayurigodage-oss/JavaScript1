@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="Number" name="" id="" placeholder="enter employee id"><br><br>
+    <input type="text" name="" id="emp" placeholder="enter employee name"><br><br>
+    <input type="number" name="" id="time" placeholder="enter employee time"><br><br>
+    <button onclick="getdata()">submit</button>
+    <h1 id="msg"></h1>
+    <h1 id="msg1"></h1>
+    <script>
+    function getdata()
+    {
+      
+      
+        var a=document.getElementById("time")
+        var b=document.getElementById("emp")
+        var msg=document.getElementById("msg")
+       // var msg1=document.getElementById("msg1")
+        var time=parseInt(document.getElementById("time").value)
+        if(time>=5&&time<12)
+    {
+        msg.innerHTML="Good morning "+ b.value
+    }
+    else if(time>=12&&time<17)
+    {
+        msg.innerHTML="good afternoon "+ b.value
+    }
+    else if(time>=17&&time<21)
+    {
+        msg.innerHTML="good evining" + b.value
+    }
+    else
+    {
+        msg.innerHTML="good night"+ b.value
+    }
+  
+  
+}
+</script>
+</body>
+</html>

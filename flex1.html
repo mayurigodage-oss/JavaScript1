@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .parent
+        {
+            height: 500px;
+            width: 500px;
+            background-color: black;
+             display:flex;
+            justify-content:center; 
+            align-items: center;
+            /* flex-wrap: wrap;
+            flex-wrap: row; */
+            /* flex-direction: row-reverse; */ 
+            /* flex-direction: column;
+            flex-direction: column-reverse; */
+            /* flex-flow:wrap column; */
+            gap: 10px;
+        }
+        .child
+        {
+            height: 100px;
+            width: 100px;
+            background-color: white;
+            border:1px solid black;
+            /* display: inline-block; */
+         
+        }
+        
+        #child1
+        {
+             /* align-self: flex-start; */
+             /* flex-basis:200px; */
+           
+              background-color: rgb(189, 21, 103);
+              order:1;
+        }
+        #child2
+        {
+            background-color: red;
+           order:2;
+
+        }
+         #child3
+        {
+            background-color: rgb(29, 199, 162);
+          
+
+        }
+         #child4
+        {
+            background-color: purple;
+             /* flex-grow: 2; */
+
+        }
+    </style>
+</head>
+<body>
+    <div class="parent">
+    <div class="child" id="child1"></div>
+    <div class="child" id="child2"></div>
+    <div class="child" id="child3"></div>
+    <div class="child" id="child4"></div>
+    
+    </div>
+</body>
+</html>

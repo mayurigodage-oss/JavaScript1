@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Board with Font Awesome Icons</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+            background:#ddd;
+        }
+
+        .container{
+            width:800px;
+            height:800px;
+            display:grid;
+            grid-template-columns:repeat(8,1fr);
+            grid-template-rows:repeat(8,1fr);
+            border:5px solid #000;
+        }
+
+        .div1,
+        .div2{
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:45px;
+        }
+
+        .div1{
+            background:#f0d9b5;
+            color:#fff;
+        }
+
+        .div2{
+            background:#b58863;
+            color:#000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Row 1 -->
+    <div class="div1"><i class="fa-solid fa-chess-rook"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-knight"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-bishop"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-queen"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-king"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-bishop"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-knight"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-rook"></i></div>
+
+    <!-- Row 2 -->
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+
+    <!-- Row 3 -->
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+
+    <!-- Row 4 -->
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+
+    <!-- Row 5 -->
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+
+    <!-- Row 6 -->
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+    <div class="div2"></div>
+    <div class="div1"></div>
+
+    <!-- Row 7 -->
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-pawn"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-pawn"></i></div>
+
+    <!-- Row 8 -->
+    <div class="div2"><i class="fa-solid fa-chess-rook"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-knight"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-bishop"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-queen"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-king"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-bishop"></i></div>
+    <div class="div2"><i class="fa-solid fa-chess-knight"></i></div>
+    <div class="div1"><i class="fa-solid fa-chess-rook"></i></div>
+
+</div>
+</body>
+</html>

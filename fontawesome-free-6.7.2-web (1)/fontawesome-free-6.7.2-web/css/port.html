@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah Chen — Senior Creative Developer Portfolio</title>
+    <style>
+        /* --- Core Theme Settings --- */
+        :root {
+            --bg-color: #030712;
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #f43f5e;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --card-bg: rgba(17, 24, 39, 0.4);
+            --border-glow: rgba(0, 242, 254, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            height: 100vh;
+            overflow: hidden; 
+            perspective: 1200px; 
+            cursor: none; 
+            color: var(--text-main);
+        }
+
+        /* --- Dynamic Interactive Cursor --- */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none; 
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s, background-color 0.2s, border-color 0.2s;
+        }
+
+        .cursor-hover {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(0, 242, 254, 0.1);
+            border-color: var(--secondary);
+        }
+
+        /* --- 3D Viewport Architecture --- */
+        .perspective-box {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .rotating-screen {
+            width: 95vw;
+            height: 95vh;
+            background: radial-gradient(circle at 50% 50%, #0e1726 0%, #030712 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+            overflow-y: auto; 
+            position: relative;
+            transform-style: preserve-3d; 
+            transition: transform 0.15s ease-out; 
+        }
+
+        .rotating-screen::-webkit-scrollbar {
+            width: 6px;
+        }
+        .rotating-screen::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 10px;
+        }
+
+        /* --- 3D Collectible Data-Nodes --- */
+        .collectible-node {
+            position: absolute;
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle, var(--primary) 0%, rgba(79, 172, 254, 0.4) 100%);
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+            box-shadow: 0 0 25px var(--primary);
+            cursor: pointer;
+            z-index: 50;
+            transform: translateZ(80px);
+            animation: nodeHover 4s ease-in-out infinite alternate;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .collectible-node.collected {
+            transform: scale(0) translateZ(150px) rotate(360deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- Navigation & Scoring Interface --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transform: translateZ(50px);
+        }
+
+        .logo {
+            color: #fff;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 1.3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span { color: var(--primary); }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: #fff; }
+
+        /* Sync HUD Progress Meter */
+        .sync-hud {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 242, 254, 0.15);
+            padding: 6px 16px;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .sync-hud.active-pulse {
+            border-color: var(--primary);
+            background: rgba(0, 242, 254, 0.08);
+            transform: scale(1.05);
+        }
+
+        .hud-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+        }
+
+        .progress-track {
+            width: 80px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 0.4s ease;
+        }
+
+        /* --- Hero Section Elements --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 85vh;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            transform: translateZ(90px); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+        }
+
+        .profile-mesh {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin-bottom: 24px;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 10px 40px rgba(0, 242, 254, 0.3);
+            animation: profileFloat 5s ease-in-out infinite;
+        }
+
+        .profile-mesh img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #080f1e;
+        }
+
+        .status-pill {
+            background: rgba(0, 242, 254, 0.08);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -1.5px;
+            color: #fff;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.25rem;
+            margin-top: 18px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        /* --- Section Configurations --- */
+        section {
+            padding: 100px 50px;
+            max-width: 1100px;
+            margin: 0 auto;
+            transform-style: preserve-3d;
+        }
+
+        .section-title {
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            transform: translateZ(40px);
+            letter-spacing: -0.5px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        /* --- About Grid Layout --- */
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            transform: translateZ(50px);
+        }
+
+        .about-text p {
+            margin-bottom: 24px;
+        }
+
+        .highlight-text {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 30px 20px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(0, 242, 254, 0.2);
+            background: rgba(17, 24, 39, 0.6);
+        }
+
+        .metric-card h3 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .metric-card p {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* --- Projects / Case Studies Showcase --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+            transform: translateZ(50px);
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .project-card:hover {
+            border-color: rgba(0, 242, 254, 0.25);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-card:hover .card-image img {
+            transform: scale(1.08);
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .project-tags {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px 10px;
+            border-radius: 6px;
+            color: var(--text-muted);
+        }
+
+        .project-card h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- Dynamic Interactive Game / Page Animations --- */
+        @keyframes profileFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes nodeHover {
+            0% { transform: translateZ(80px) translateY(0px) rotate(0deg); }
+            100% { transform: translateZ(95px) translateY(-15px) rotate(72deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 80px 40px 40px;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        /* --- Visual Responsive Architecture --- */
+        @media (max-width: 968px) {
+            body { cursor: auto; }
+            .custom-cursor, .collectible-node, .sync-hud { display: none; }
+            .hero h1 { font-size: 3rem; }
+            .about-layout { grid-template-columns: 1fr; gap: 40px; }
+            .navbar { padding: 20px 30px; }
+            .rotating-screen { width: 98vw; height: 98vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Target Cursor Follower -->
+    <div class="custom-cursor"></div>
+
+    <div class="perspective-box">
+        <div class="rotating-screen" id="tilt-screen">
+            
+            <!-- Real Scattered Active Nodes -->
+            <div class="collectible-node" style="top: 25%; left: 18%;"></div>
+            <div class="collectible-node" style="top: 40%; left: 86%;"></div>
+            <div class="collectible-node" style="top: 65%; left: 10%;"></div>
+            <div class="collectible-node" style="top: 85%; left: 78%;"></div>
+            <div class="collectible-node" style="top: 52%; left: 52%;"></div>
+
+            <!-- Navbar -->
+            <nav class="navbar">
+                <a href="#" class="logo">Sarah<span>Chen</span></a>
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#projects">Case Studies</a></li>
+                    </ul>
+                    <!-- Core HUD System Sync -->
+                    <div class="sync-hud" id="hud-meter">
+                        <span class="hud-label">Core Sync</span>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="sync-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Hero Section with Real Professional Context -->
+            <header id="home" class="hero">
+                <div class="hero-content">
+                    <div class="profile-mesh">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Sarah Chen profile shot">
+                    </div>
+                    <div class="status-pill">
+                        <span class="status-dot"></span> Available for Web3 & Interactive UI Projects
+                    </div>
+                    <h1>Designing Real <span>Digital Realities</span></h1>
+                    <p>I blend heavyWebGL operations, spatial CSS mechanics, and fluid physics computations to construct interfaces that redefine user-behavior metrics.</p>
+                </div>
+            </header>
+
+            <!-- About Section with Real Metrics -->
+            <section id="about">
+                <h2 class="section-title">Decentralizing <span>Standard UI</span></h2>
+                <div class="about-layout">
+                    <div class="about-text">
+                        <p class="highlight-text">Traditional web structures limit the breadth of modern interaction paradigms. I design layouts that treat screens as physical, dynamic windows.</p>
+                        <p>With half a decade of production architecture in complex client-side setups, I help brands bridge the gap between heavy performance requirements and stunning, interactive WebGL aesthetics.</p>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <h3>5+</h3>
+                            <p>Years Tech Lead</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>24</h3>
+                            <p>Shipped Products</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Real High-End Case Studies -->
+            <section id="projects">
+                <h2 class="section-title">Production <span>Releases</span></h2>
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Quantum UI Engine Design Art">
+                        </div>
+                        <div class="card-body">
+                            <div class="project-tags">
+                                <span class="tag">NextJS</span>
+                                <span class="tag">ThreeJS</span>
+                            </div>
+                            <h3>Quantum UI Engine</h3>
+                            <p>An open-source library designed to calculate dynamic cursor gravity systems inside React-based applications.</p>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80" alt="Vapor Dashboard Design Preview">
+                        </div>
+                        <div class="card-body">
+                            <div class="project-tags">
+                                <span class="tag">WebGL</span>
+                                <span class="tag">Tailwind</span>
+                            </div>
+                            <h3>Vapor Sync Dashboards</h3>
+                            <p>A completely hardware-accelerated monitoring interface designed for high-frequency trading applications.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <p>&copy; 2026 Sarah Chen Creative Studio. Systems fully aligned.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- Interface Mechanics Module -->
+    <script>
+        const screen = document.getElementById('tilt-screen');
+        const cursor = document.querySelector('.custom-cursor');
+        const nodes = document.querySelectorAll('.collectible-node');
+        const syncProgress = document.getElementById('sync-progress');
+        const hudMeter = document.getElementById('hud-meter');
+        
+        let collectedCount = 0;
+        const totalNodes = nodes.length;
+
+        // 1. Mouse Interaction & Dynamic Rotation Matrix Calculations
+        document.addEventListener('mousemove', (e) => {
+            // Update Custom Cursor coordinates
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+
+            // Calculate exact screen perspective angle ratios
+            const xAxis = (window.innerWidth / 2 - e.clientX) / 45; 
+            const yAxis = (window.innerHeight / 2 - e.clientY) / 45;
+            screen.style.transform = `rotateY(${-xAxis}deg) rotateX(${yAxis}deg)`;
+
+            // --- REAL-TIME DATA-NODE PROXIMITY DETECTION ---
+            nodes.forEach(node => {
+                if (!node.classList.contains('collected')) {
+                    const rect = node.getBoundingClientRect();
+                    
+                    const nodeX = rect.left + (rect.width / 2);
+                    const nodeY = rect.top + (rect.height / 2);
+                    
+                    const distance = Math.hypot(e.clientX - nodeX, e.clientY - nodeY);
+
+                    // Drop distance limit check: triggers collection at 45 pixels proximity
+                    if (distance < 45) {
+                        node.classList.add('collected');
+                        collectedCount++;
+                        
+                        // Calculate percentage completion loop
+                        const percent = (collectedCount / totalNodes) * 100;
+                        syncProgress.style.width = percent + '%';
+
+                        // Action HUD Feedback Loop Animation
+                        hudMeter.classList.add('active-pulse');
+                        setTimeout(() => hudMeter.classList.remove('active-pulse'), 400);
+                    }
+                }
+            });
+        });
+
+        // 2. Custom Cursor Hover Triggers for Elements
+        document.querySelectorAll('a, .project-card, .metric-card').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.classList.add('cursor-hover'));
+            item.addEventListener('mouseleave', () => cursor.classList.remove('cursor-hover'));
+        });
+
+        // 3. Reset 3D Plane state when mouse exits viewport window
+        document.addEventListener('mouseleave', () => {
+            screen.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        });
+    </script>
+</body>
+</html>

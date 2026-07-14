@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+</head>
+<body>
+
+    <h2>Employee Information</h2>
+
+    <input type="number" id="empid" placeholder="Enter Employee ID"><br><br>
+
+    <input type="text" id="empname" placeholder="Enter Employee Name"><br><br>
+
+    <input type="time" id="emptime"><br><br>
+
+    <button onclick="getData()">Submit</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function getData() {
+            var id = document.getElementById("empid").value;
+            var name = document.getElementById("empname").value;
+            var time = document.getElementById("emptime").value;
+
+            var hour = parseInt(time.split(":")[0]);
+            var message = "";
+
+            if (hour < 12) {
+                message = "Good Morning";
+            }
+            else if (hour < 17) {
+                message = "Good Afternoon";
+            }
+            else {
+                message = "Good Evening";
+            }
+
+        }
+    </script>
+
+</body>
+</html>
